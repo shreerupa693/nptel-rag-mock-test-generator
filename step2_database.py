@@ -56,15 +56,15 @@ class NPTELVectorDB:
      """Calculates vectorized Cosine Similarity to find matching slide contexts instantly."""
       query_vec = embedding_model.encode(query_text).astype(np.float32)
 
-      conn = sqlite3.connect(self.db_path, check_same_thread=False)
-      try:
-       cursor = conn.cursor()
-       cursor.execute("SELECT text, source, page, vector FROM knowledge_base")
-       rows = cursor.fetchall()
-      finally:
-       conn.close()
+       conn = sqlite3.connect(self.db_path, check_same_thread=False)
+       try:
+        cursor = conn.cursor()
+        cursor.execute("SELECT text, source, page, vector FROM knowledge_base")
+        rows = cursor.fetchall()
+       finally:
+        conn.close()
 
-      if not rows:
+       if not rows:
             return []
 
         texts, sources, pages, blobs = zip(*rows)
