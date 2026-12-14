@@ -36,7 +36,7 @@ with tab1:
         start_time = time.time()
         with st.spinner("Searching lecture slides & generating answer..."):
             
-            results = db.search(query, top_k=4)
+            results = db.query_similarity(query, top_k=4)
             answer = ask_cloud_llm(query, results)
         elapsed = round(time.time() - start_time, 2)
 
