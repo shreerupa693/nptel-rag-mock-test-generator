@@ -1,13 +1,23 @@
 import os
 from dotenv import load_dotenv
 from google import genai
+import streamlit as st
 
 # Load environment variables from .env
 load_dotenv()
-api_key = os.getenv("GEMINI_API_KEY")
+api_key = (
+    os.getenv("GEMINI_API_KEY")
+    or os.getenv("GOOGLE_API_KEY")
+    or st.secrets.get("GEMINI_API_KEY")
+    or st.secrets.get("GOOGLE_API_KEY")
+)
 
 if not api_key:
-    raise ValueError("[SYSTEM ERROR] GEMINI_API_KEY not found. Please check your .env file.")
+  raise ValueError(
+      "[SYSTEM ERROR] GEMINI_API_KEY not found. Set it in .env or"
+      " Streamlit Secrets."
+  )
+
 
 # Initialize the official client (natively supports AQ... keys)
 client = genai.Client(api_key=api_key)
