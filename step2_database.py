@@ -50,10 +50,7 @@ class NPTELVectorDB:
                 
         print(f"[DATABASE] Saved {len(chunks)} text chunks to your local database successfully.")
 
-    def query_similarity(self, query_text: str, top_k: int = 4) -> list[dict]:
-        """Calculates vectorized Cosine Similarity to find matching slide contexts instantly."""
-        # Pass a string directly to get a 1D array of shape (dim,)
-        query_vec = embedding_model.encode(query_text).astype(np.float32)
+    
 
     def query_similarity(self, query_text: str, top_k: int = 4) -> list[dict]:
      """Calculates vectorized Cosine Similarity to find matching slide contexts instantly."""
