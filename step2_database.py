@@ -8,7 +8,8 @@ embedding_model = SentenceTransformer("all-MiniLM-L6-v2")
 class NPTELVectorDB:
     def __init__(self, db_path="nptel_study.db"):
         # 1. Open a direct connection to a local database file on your hard drive
-        self.conn = sqlite3.connect(db_path)
+        self.db_path = db_path
+        self.conn = sqlite3.connect(db_path,check_same_thread=False)
         self.create_table()
 
     def create_table(self):
@@ -54,11 +55,19 @@ class NPTELVectorDB:
         # Pass a string directly to get a 1D array of shape (dim,)
         query_vec = embedding_model.encode(query_text).astype(np.float32)
 
-        cursor = self.conn.cursor()
-        cursor.execute("SELECT text, source, page, vector FROM knowledge_base")
-        rows = cursor.fetchall()
+    def query_similarity(self, query_text: str, top_k: int = 4) -> list[dict]:
+     """Calculates vectorized Cosine Similarity to find matching slide contexts instantly."""
+      query_vec = embedding_model.encode(query_text).astype(np.float32)
 
-        if not rows:
+      conn = sqlite3.connect(self.db_path, check_same_thread=False)
+      try:
+       cursor = conn.cursor()
+       cursor.execute("SELECT text, source, page, vector FROM knowledge_base")
+       rows = cursor.fetchall()
+      finally:
+       conn.close()
+
+      if not rows:
             return []
 
         texts, sources, pages, blobs = zip(*rows)
