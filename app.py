@@ -35,7 +35,7 @@ with tab1:
     if st.button("Get Cited Answer") and query:
         start_time = time.time()
         with st.spinner("Searching lecture slides & generating answer..."):
-            # Replace .search() with your actual method name from step2_database.py
+            
             results = db.search(query, top_k=4)
             answer = ask_cloud_llm(query, results)
         elapsed = round(time.time() - start_time, 2)
