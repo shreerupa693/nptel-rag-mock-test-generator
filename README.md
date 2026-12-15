@@ -37,18 +37,7 @@ Retrieval is grounded in your own PDFs, so every answer can be traced back to a 
 
 ---
 
-## Demo
 
-<table>
-  <tr>
-    <td width="50%"><b>1. Upload and index PDFs</b><br><img src="assets/upload-index.png" alt="Upload and index PDFs"></td>
-    <td width="50%"><b>2. Cited answer to a conceptual doubt</b><br><img src="assets/qa-citations.png" alt="Cited answer with slide sources"></td>
-  </tr>
-  <tr>
-    <td width="50%"><b>3. Mock test: topic input and Question 1</b><br><img src="assets/mock-test-start.png" alt="Mock test generation"></td>
-    <td width="50%"><b>4. Mock test: Question 2 with answer, explanation, citation</b><br><img src="assets/mock-test-q2.png" alt="Mock test question 2 with citation"></td>
-  </tr>
-</table>
 
 
 
