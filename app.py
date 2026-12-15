@@ -52,7 +52,7 @@ with tab2:
     if st.button("Generate 5-Question Mock Test") and topic:
         start_time = time.time()
         with st.spinner("Generating exam-level MCQs from NPTEL slides..."):
-            results = db.search(topic, top_k=5)
+            results = db.query_similarity(topic, top_k=5)
             mcq_prompt = (
                 f"Generate 5 multiple-choice questions (A, B, C, D) on '{topic}' based strictly on the context. "
                 "Provide the correct answer, brief explanation, and exact Slide Source + Page number for each."
