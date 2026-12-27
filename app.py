@@ -2,6 +2,7 @@ import time
 import streamlit as st
 from step2_database import NPTELVectorDB
 from step3_cloud_api import ask_cloud_llm
+from guardrails import validate_query, filter_retrieved_chunks, sanitize_output
 
 st.set_page_config(page_title="NPTEL IIoT Exam Accelerator", page_icon="🎓", layout="wide")
 
@@ -50,14 +51,27 @@ with tab1:
 with tab2:
     topic = st.text_input("Enter a topic or week (e.g., 'Industrial Sensors & Actuators'):")
     if st.button("Generate 5-Question Mock Test") and topic:
+        is_valid, clean_topic = validate_query(topic)
+        if not is_valid:
+            st.warning(clean_topic)
+            st.stop()
+
         start_time = time.time()
         with st.spinner("Generating exam-level MCQs from NPTEL slides..."):
-            results = db.query_similarity(topic, top_k=5)
+            results = db.query_similarity(clean_topic, top_k=5)
+            filtered = filter_retrieved_chunks(results, min_score=0.25)
+
+            if not filtered:
+                st.info(sanitize_output("", has_context=False))
+                st.stop()
+
             mcq_prompt = (
-                f"Generate 5 multiple-choice questions (A, B, C, D) on '{topic}' based strictly on the context. "
-                "Provide the correct answer, brief explanation, and exact Slide Source + Page number for each."
+                f"Generate 5 multiple-choice questions (A, B, C, D) on '{clean_topic}' based strictly on the context. "
+                "Provide the correct answer, brief explanation, and exact Slide Source + Page."
             )
-            quiz = ask_cloud_llm(mcq_prompt, results)
+            raw_quiz = ask_cloud_llm(mcq_prompt, filtered)
+            quiz = sanitize_output(raw_quiz, has_context=True)
+
         elapsed = round(time.time() - start_time, 2)
 
         st.markdown(quiz)
