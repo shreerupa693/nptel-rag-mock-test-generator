@@ -1,0 +1,10 @@
+question,answer,faithfulness,context_relevance,answer_correctness
+What is the difference between a sensor and an actuator?,"Based on the provided context, the differences between a sensor and an actuator are:
+
+* **Function and Nature:**
+  * **Sensor:** It is a device or material characterized by its ability to detect the presence of a particular physical quantity [Slide Source: week-1.pdf.pdf, Page: 4]. 
+  * **Actuator:** It is a mechanical or electro-mechanical device that forms part of the system dealing with the required control action (mechanical action) [Slide Source: week-1.pdf.pdf, Page: 21].
+
+* **Input and Output / System Role:**
+  * **Sensor:** It takes an input (transducer's input) and generates an output that is a signal, which is converted to human-readable form and/or sent to a processor [Slide Source: week-1.pdf.pdf, Page: 2, Page: 4].
+  * **Actuator:** It receives a signal (from the processor) along with energy to produce motion or force [Slide Source: week-1.pdf.pdf, Page: 2, Page: 21].",1.0,1.0,0.9
